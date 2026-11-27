@@ -31,7 +31,7 @@ Build or preview the app over localhost or HTTPS, then use the browser's **Insta
 
 ## Host it for mobile access
 
-The included GitHub Actions workflow in `.github/workflows/pages.yml` builds and deploys the app to GitHub Pages whenever code is pushed to `main`. After its first successful deployment, GitHub provides a URL in this form: `https://<owner>.github.io/<repository>/`. Open that HTTPS link on your phone and optionally install it as a PWA. The laptop does not need to stay on; GitHub hosts only the static app files, while document processing still happens in the phone's browser.
+The included GitHub Actions workflow in `.github/workflows/pages.yml` builds and deploys the app to GitHub Pages whenever code is pushed to `main`. The published app is at **https://harsh1642.github.io/smart-file-toolkit/**. Open that HTTPS link on your phone and optionally install it as a PWA. The laptop does not need to stay on; GitHub hosts only the static app files, while document processing still happens in the phone's browser.
 
 GitHub Pages sites are public on the internet. GitHub Free requires a public repository for Pages; a private source repository on an eligible paid plan still produces a public site. Choose visibility with that in mind. [GitHub Pages plan and visibility details](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 
