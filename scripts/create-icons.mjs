@@ -1,0 +1,9 @@
+import { writeFileSync } from 'node:fs';
+import { deflateSync } from 'node:zlib';
+function crc32(buf){let c=~0;for(const b of buf){c^=b;for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xedb88320:0)}return ~c>>>0}
+function chunk(type,data){const name=Buffer.from(type),len=Buffer.alloc(4);len.writeUInt32BE(data.length);const crc=Buffer.alloc(4);crc.writeUInt32BE(crc32(Buffer.concat([name,data])));return Buffer.concat([len,name,data,crc])}
+function roundRect(x,y,cx,cy,w,h,r){const dx=Math.abs(x-cx)-(w/2-r),dy=Math.abs(y-cy)-(h/2-r);return Math.min(Math.max(dx,dy),0)+Math.hypot(Math.max(dx,0),Math.max(dy,0))<=r}
+function insidePoly(x,y,pts){let c=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const a=pts[i],b=pts[j];if(((a[1]>y)!==(b[1]>y))&&(x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0]))c=!c}return c}
+function make(size){const pixels=Buffer.alloc(size*size*4),S=size/128;for(let y=0;y<size;y++)for(let x=0;x<size;x++){const px=x/S,py=y/S;let rgba=[0,0,0,0];if(roundRect(px,py,64,64,128,128,31))rgba=[98,87,232,255];if(roundRect(px,py,62,63,62,81,5))rgba=[255,255,255,255];if(insidePoly(px,py,[[74,24],[94,44],[74,44]]))rgba=[204,199,255,255];if(insidePoly(px,py,[[46,81],[60,65],[69,74],[77,64],[89,81]]))rgba=[138,92,246,255];if(Math.hypot(px-53,py-51)<5)rgba=[138,92,246,255];const i=(y*size+x)*4;pixels[i]=rgba[0];pixels[i+1]=rgba[1];pixels[i+2]=rgba[2];pixels[i+3]=rgba[3]}
+ const raw=Buffer.alloc(size*(size*4+1));for(let y=0;y<size;y++)pixels.copy(raw,y*(size*4+1)+1,y*size*4,(y+1)*size*4);const ihdr=Buffer.alloc(13);ihdr.writeUInt32BE(size,0);ihdr.writeUInt32BE(size,4);ihdr[8]=8;ihdr[9]=6;return Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk('IHDR',ihdr),chunk('IDAT',deflateSync(raw)),chunk('IEND',Buffer.alloc(0))])}
+for(const size of [192,512])writeFileSync(`public/icons/icon-${size}.png`,make(size));

@@ -1,0 +1,2 @@
+export type ToolId = 'resize'|'compress-image'|'convert-image'|'crop'|'rotate-image'|'gray'|'image-info'|'merge-pdf'|'split-pdf'|'compress-pdf'|'image-to-pdf'|'pdf-to-image'|'rotate-pdf'|'extract-pdf'|'delete-pages'|'resize-pdf'|'watermark'|'number-pages'|'metadata'|'size-check'|'page-count'|'zip';
+export type Tool = { id: ToolId; name: string; description: string; category: string; icon: string; popular?: boolean };
